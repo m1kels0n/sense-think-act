@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Start here · Sense·Think·Act Arduino Training</title>
+  <meta name="description" content="Open, install or download the Sense·Think·Act Arduino, Robotics and IoT teacher training, and get your laptop ready for the workshop.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='7' cy='16' r='5' fill='%232d8fd5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f2994a'/%3E%3Ccircle cx='25' cy='16' r='5' fill='%2327ae60'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Start page: the page the QR code opens. Layout only; colours and buttons come from css/style.css */
+    .sh-hero { background: linear-gradient(135deg, #0b3d44 0%, #00737e 60%, #0a8f8a 100%); color: #fff; padding: clamp(26px, 5vh, 48px) var(--gut) clamp(24px, 4.5vh, 40px); }
+    .sh-hero > div, .sh-wrap { max-width: 1080px; margin: 0 auto; }
+    .sh-hero .eyebrow { text-transform: uppercase; letter-spacing: 1.2px; font-size: .8rem; font-weight: 700; color: #a6e3e6; margin: 0 0 8px; }
+    .sh-hero h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 800; margin: 0 0 10px; letter-spacing: -.5px; }
+    .sh-hero .lead { font-size: 1.1rem; max-width: 36em; color: #e3f4f5; margin: 0 0 20px; }
+    .sh-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .sh-wrap { padding: 8px var(--gut) 72px; }
+    .sh-wrap h2 { font-size: 1.35rem; margin: 30px 0 4px; }
+    .sh-wrap h2 + p { margin-top: 0; color: var(--muted); }
+    .sh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 14px; margin-top: 12px; }
+    .sh-grid .card { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+    .sh-grid .card h3 { font-size: 1.1rem; margin: 0 0 2px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sh-grid .card p, .sh-grid .card ol, .sh-grid .card ul { margin: 0 0 8px; }
+    .sh-grid .card .btn { align-self: flex-start; margin-top: auto; }
+    .sh-grid .card ol, .sh-grid .card ul { padding-left: 1.3em; }
+    .tag { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; background: var(--teal-l); color: var(--teal-d); padding: 1px 8px; border-radius: 999px; }
+    .warnline { display: block; color: #a33b00; font-weight: 600; }
+    .ok { color: var(--act-t, #1e7a45); font-weight: 600; }
+    .howto { list-style: none; padding: 0 !important; font-size: .93rem; }
+    .howto li { padding: 6px 10px; border-radius: 8px; margin: 0 0 4px; background: var(--bg); }
+    .howto li.here { background: var(--teal-l); outline: 1px solid #b6e0e3; }
+    .sh-steps { list-style: none; padding: 0; margin: 12px 0 0; counter-reset: st; display: grid; gap: 10px; }
+    .sh-steps > li { counter-increment: st; position: relative; padding-left: 58px; margin: 0; }
+    .sh-steps > li::before { content: counter(st); position: absolute; left: 18px; top: 17px; width: 28px; height: 28px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+    .sh-steps p { margin: 0 0 4px; }
+    details.card summary { cursor: pointer; font-weight: 700; }
+    details.card ul { margin: 10px 0 0; padding-left: 1.3em; }
+    details.card li { margin-bottom: 6px; }
+    code.url { word-break: break-all; }
+    .sh-share { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+    .sh-qr { width: 190px; height: 190px; background: #fff; border: 1px solid var(--line); border-radius: 12px; display: grid; place-items: center; text-align: center; font-size: .85rem; color: var(--muted); padding: 8px; }
+    .sh-qr svg { width: 100%; height: 100%; display: block; }
+    .sh-link { font: 700 clamp(1.05rem, 3.4vw, 1.5rem)/1.3 var(--font); color: var(--teal-d); word-break: break-all; margin: 4px 0 12px; }
+    .sh-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: .9rem; }
+    .sh-foot { margin-top: 34px; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+    @media (max-width: 640px) {
+      .sh-share { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+      .sh-share .sh-row { justify-content: center; }
+      .sh-steps > li { padding-left: 50px; }
+      .sh-steps > li::before { left: 12px; }
+    }
+    /* projector view + printed poster */
+    .poster { position: fixed; inset: 0; z-index: 100; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; padding: 3vh 4vw; text-align: center; cursor: pointer; }
+    .poster h2 { font-size: clamp(1.6rem, 5vh, 3.2rem); margin: 0; }
+    .poster .pq { width: min(62vh, 82vw); aspect-ratio: 1; }
+    .poster .pq svg { width: 100%; height: 100%; display: block; }
+    .poster .pl { font-size: clamp(1.2rem, 4.2vh, 2.6rem); font-weight: 800; color: var(--teal-d); word-break: break-all; }
+    .poster .pn { color: var(--muted); font-size: clamp(.9rem, 2.2vh, 1.2rem); }
+    .poster .px { position: absolute; top: 14px; right: 14px; }
+    @media print {
+      body.print-poster > *:not(.poster) { display: none !important; }
+      body.print-poster .poster { position: static; display: flex !important; height: auto; padding: 18mm 10mm; gap: 8mm; }
+      body.print-poster .poster .pq { width: 130mm; }
+      body.print-poster .poster .px { display: none; }
+    }
+  </style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d2b33"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png"></head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="dots"><i></i><i></i><i></i></span><span class="bt">Sense·Think·Act</span></a>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="sh-hero">
+      <div>
+        <p class="eyebrow">Arduino, Robotics &amp; IoT · Teacher Training</p>
+        <h1>Get the training</h1>
+        <p class="lead">Open it now, install it as an app, or download a copy that works without internet. You are welcome to share it with other teachers.</p>
+        <div class="sh-cta">
+          <a class="btn big primary" href="index.html">Open the training</a>
+          <a class="btn big light" href="workshop.html">One-day workshop</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="sh-wrap">
+      <h2>1 · Put it on your laptop or phone</h2>
+      <p>Choose one. All three give you the same training.</p>
+      <div class="sh-grid">
+        <article class="card">
+          <h3>Install as an app <span class="tag">Recommended</span></h3>
+          <p>Adds an icon to your desktop or home screen. After it opens once, it works <b>without internet</b>.</p>
+          <p id="installed" class="ok" hidden>✓ Installed. Open <b>Sense·Think·Act</b> from your desktop, Start menu or home screen.</p>
+          <ul class="howto" id="howto">
+            <li data-os="desktop"><b>Laptop (Chrome or Edge):</b> click the install icon at the right end of the address bar, then <b>Install</b>.</li>
+            <li data-os="android"><b>Android (Chrome):</b> tap <b>⋮</b>, then <b>Add to Home screen</b> or <b>Install app</b>.</li>
+            <li data-os="ios"><b>iPhone or iPad (Safari):</b> tap <b>Share</b>, then <b>Add to Home Screen</b>.</li>
+          </ul>
+          <button type="button" class="btn primary" id="install" hidden>Install the app</button>
+        </article>
+
+        <article class="card">
+          <h3>Download the offline copy</h3>
+          <p>A .zip folder for laptops without internet, or to copy to a USB drive.</p>
+          <ol>
+            <li>Download it, then open your <b>Downloads</b> folder.</li>
+            <li>Right-click the .zip, choose <b>Extract All…</b>, then <b>Extract</b>.<span class="warnline">Do not open the files inside the .zip: the training will look blank.</span></li>
+            <li>In the new folder, open the <b>Sense-Think-Act Training</b> folder, then double-click <b>index.html</b>.</li>
+          </ol>
+          <a class="btn" id="zip" href="download/Sense-Think-Act-Training.zip" download><span>Download (.zip<span id="zipsize">, 2.5 MB</span>)</span></a>
+        </article>
+
+        <article class="card">
+          <h3>Just open it</h3>
+          <p>Use it in the browser on any laptop, tablet or phone. It needs internet. Bookmark the page so you can find it again.</p>
+          <a class="btn" href="index.html">Open in the browser</a>
+        </article>
+      </div>
+
+      <h2>2 · Before the workshop: get your laptop ready</h2>
+      <p>Do this before the day, where the internet is fast. The Arduino IDE is a large download.</p>
+      <ol class="sh-steps">
+        <li class="card">
+          <p><b>Install the Arduino IDE 2</b> (free): <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener">arduino.cc/en/software</a></p>
+          <p class="muted">On Windows, choose the Windows installer and accept the driver prompts during the install.</p>
+        </li>
+        <li class="card">
+          <p><b>Install the CH340 USB driver</b> if your board has a <b>CH340</b> chip (most low-cost Uno and Nano boards): <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener">CH340 driver from WCH</a></p>
+          <p class="muted">Original Arduino boards do not need it.</p>
+        </li>
+        <li class="card">
+          <p><b>Test it:</b> plug in the Uno. In the IDE choose <b>Tools → Board → Arduino Uno</b> and <b>Tools → Port →</b> the COM port that appears. Open <b>File → Examples → 01.Basics → Blink</b> and click <b>Upload</b>.</p>
+          <p class="muted">If the small “L” light on the board blinks, your laptop is ready. No COM port? Install the driver in step 2, then unplug and plug in the board again.</p>
+        </li>
+      </ol>
+      <details class="card">
+        <summary>Only for the ESP32 and phone-app modules (Modules 8 to 10)</summary>
+        <ul>
+          <li><b>ESP32 boards:</b> in the IDE, open <b>File → Preferences</b> and paste this into <b>Additional boards manager URLs</b>:<br><code class="url">https://espressif.github.io/arduino-esp32/package_esp32_index.json</code><br>Then open <b>Tools → Board → Boards Manager</b> and install <b>esp32 by Espressif Systems</b>. (Separate the two addresses with a comma, or put each on its own line.)</li>
+          <li><b>ESP8266 (NodeMCU) boards</b>, for Lesson 9.5 only: add this address too:<br><code class="url">https://arduino.esp8266.com/stable/package_esp8266com_index.json</code><br>Then install <b>esp8266 by ESP8266 Community</b> in the Boards Manager.</li>
+          <li><b>USB driver:</b> no port appears when you plug in the ESP32 or NodeMCU? Look at the small chip near its USB plug and install the <b>CP210x</b> driver (Silicon Labs) or the <b>CH340</b> driver above.</li>
+          <li><b>Phone apps:</b> install <b>MIT AI2 Companion</b> from Google Play on an Android phone, and sign in at <a href="https://ai2.appinventor.mit.edu" target="_blank" rel="noopener">ai2.appinventor.mit.edu</a> with a Google account.</li>
+        </ul>
+      </details>
+      <p class="muted">Bring on the day: your laptop with its charger, and your phone.</p>
+
+      <h2>3 · Share it</h2>
+      <p>Scan the code with a phone camera, or type the link on a laptop.</p>
+      <div class="card sh-share">
+        <div class="sh-qr" id="qr">The QR code appears here when this page is online.</div>
+        <div>
+          <div class="sh-link" id="link"></div>
+          <div class="sh-row">
+            <button type="button" class="btn primary" id="showqr" disabled>Show on the projector</button>
+            <button type="button" class="btn" id="printqr" disabled>Print QR poster</button>
+            <button type="button" class="btn" id="copylink" disabled>Copy link</button>
+          </div>
+          <p class="muted" style="margin:12px 0 0">Free to share with other teachers for teaching. Please keep the names and the logo on every copy.</p>
+        </div>
+      </div>
+
+      <p class="sh-foot">Sense·Think·Act · Arduino, Robotics &amp; IoT Teacher Training<span id="built"> · Updated 11 December 2026</span></p>
+    </div>
+  </main>
+
+  <div class="poster" id="poster" hidden role="dialog" aria-modal="true" aria-label="QR code for the training">
+    <button type="button" class="btn px" id="closeqr">Close (Esc)</button>
+    <h2>Get the Arduino training</h2>
+    <div class="pq" id="pq"></div>
+    <div class="pl" id="pl"></div>
+    <div class="pn">Phone: scan with the camera · Laptop: type the link</div>
+  </div>
+
+  <script src="js/util.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script>!function(){const t=t=>document.getElementById(t),e=/^https?:$/.test(location.protocol),n=location.origin+location.pathname,o=n.replace(/^https?:\/\//,"").replace(/\/$/,"");if(e&&"function"==typeof qrcode){const e=function(t){const e=qrcode(0,"M");e.addData(t),e.make();const n=e.getModuleCount(),o=n+8;let i="";for(let t=0;t<n;t++)for(let o=0;o<n;o++)e.isDark(t,o)&&(i+=`M${o+4} ${t+4}h1v1h-1z`);return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${o} ${o}" shape-rendering="crispEdges" aria-hidden="true"><rect width="${o}" height="${o}" fill="#fff"/><path d="${i}" fill="#000"/></svg>`}(n);t("qr").innerHTML=e,t("qr").setAttribute("role","img"),t("qr").setAttribute("aria-label","QR code for "+o),t("pq").innerHTML=e,t("pl").textContent=o,t("link").textContent=o,["showqr","printqr","copylink"].forEach(e=>{t(e).disabled=!1})}else t("link").textContent="Put this page online to get its link and QR code.";let i=null;const d=()=>{t("poster").hidden=!0,i&&i.focus()};t("showqr").addEventListener("click",()=>{i=document.activeElement,t("poster").hidden=!1,t("closeqr").focus()}),t("poster").addEventListener("click",d),addEventListener("keydown",e=>{"Escape"!==e.key||t("poster").hidden||d()}),t("printqr").addEventListener("click",()=>{document.body.classList.add("print-poster"),window.print()}),addEventListener("afterprint",()=>document.body.classList.remove("print-poster")),t("copylink").addEventListener("click",async()=>{const e=await AT.copy(n).catch(()=>!1);t("copylink").textContent=e?"Copied ✓":"Select the link and copy it",setTimeout(()=>{t("copylink").textContent="Copy link"},2200)});const a=navigator.userAgent,s=/iPhone|iPad|iPod/.test(a)||/Macintosh/.test(a)&&navigator.maxTouchPoints>1?"ios":/Android/.test(a)?"android":"desktop",r=document.querySelector(`#howto [data-os="${s}"]`);r&&(r.classList.add("here"),r.parentNode.prepend(r));const l=()=>{t("installed").hidden=!1,t("install").hidden=!0,t("howto").hidden=!0};(matchMedia("(display-mode: standalone)").matches||!0===navigator.standalone)&&l();let c=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault(),c=e,t("install").hidden=!1}),t("install").addEventListener("click",async()=>{if(!c)return;c.prompt();const e=await c.userChoice.catch(()=>null);c=null,e&&"accepted"===e.outcome?l():t("install").hidden=!0}),addEventListener("appinstalled",l)}();</script>
+<script>if('serviceWorker'in navigator&&!/[?&]embed=/.test(location.search))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body>
+</html>

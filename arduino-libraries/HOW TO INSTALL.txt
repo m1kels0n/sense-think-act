@@ -1,0 +1,64 @@
+﻿Arduino libraries for the Sense-Think-Act training
+=================================================
+
+These are the extra libraries the lessons need. They are NOT part of the
+Arduino IDE, so install them once on every computer. Lesson 3.5 in the app
+shows both ways step by step.
+
+DO NOT UNZIP the files. The Arduino IDE installs the .zip file itself.
+
+
+WAY 1: LIBRARY MANAGER (needs internet)
+1. Open the Arduino IDE 2.
+2. Click the Library Manager icon in the left sidebar (books on a shelf),
+   or Sketch > Include Library > Manage Libraries... (Ctrl+Shift+I).
+3. Search for the name in the table below. Check the AUTHOR.
+4. Click INSTALL. If it asks about dependencies, click INSTALL ALL.
+
+
+WAY 2: ADD .ZIP LIBRARY (no internet)
+1. Copy this folder to the computer (or use it from the USB drive).
+2. Open the Arduino IDE 2.
+3. Sketch > Include Library > Add .ZIP Library...
+4. Choose one .zip file from this folder and click Open.
+5. Repeat for each .zip file. Add Adafruit_Unified_Sensor too:
+   the DHT library needs it, and Way 2 does not add it for you.
+
+
+THE FILES
+File                                Search for (author)                         Lessons
+----------------------------------  ------------------------------------------  ---------------------------
+DHT_sensor_library-1.4.7.zip        DHT sensor library (Adafruit)                4.3, 4.4, 5.1, 8.5, 9.3-9.5, 10.1, 10.2
+Adafruit_Unified_Sensor-1.1.15.zip  Adafruit Unified Sensor (Adafruit)           needed by the DHT library
+LiquidCrystal_I2C-1.1.2.zip         LiquidCrystal I2C (Frank de Brabander)       5.1, 5.3, 5.4
+Keypad-3.1.1.zip                    Keypad (Mark Stanley, Alexander Brevig)      5.3
+MFRC522-1.4.12.zip                  MFRC522 (GithubCommunity)                    5.4
+LedControl-1.0.6.zip                LedControl (Eberhard Fahle)                  5.5
+Blynk-1.4.0.zip                     Blynk (Volodymyr Shymanskyy)                 10.1 (with the ESP32)
+
+If you install Blynk from the Library Manager instead, it may also offer
+BlynkNcpDriver. You can install it, but this course does not need it.
+
+
+ALREADY INCLUDED (nothing to install)
+- With the Arduino IDE: Servo, Stepper, Wire, SPI, SoftwareSerial
+- With the ESP32 board package: WiFi, WebServer, HTTPClient, WiFiClientSecure,
+  BluetoothSerial, esp_now
+- With the ESP8266 board package: ESP8266WiFi, ESP8266WebServer
+Board packages are installed in the Boards Manager, not here
+(ESP32: Lesson 8.1, ESP8266: Lesson 9.5).
+
+
+CHECK IT
+Open Lesson 3.5, copy the "Library check" program into the Arduino IDE and
+click Verify (the check mark). "Done compiling" = all Uno libraries are
+installed. "fatal error: XXX.h: No such file or directory" = that library
+is missing.
+
+Libraries go to Documents\Arduino\libraries. If Documents is synced with
+OneDrive, they go to OneDrive\Documents\Arduino\libraries instead.
+File > Preferences > Sketchbook location shows the real folder.
+To remove a library, close the IDE and delete its folder there.
+
+Each library is free software shared by its authors. Every zip has example
+sketches inside, and most include the author's licence file.
